@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИП ГЕРАСИМОВ — Продажа шин</title>
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --surface: #141820;
+      --surface-2: #1c222d;
+      --border: #262e3d;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #0066cc;
+      --accent-hover: #0077ee;
+      --whatsapp: #1fa855;
+      --gold: #f5c518;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 14, 18, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-banner {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 24px;
+    }
+
+    .hero-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-bar {
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--surface);
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .feature-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .feature-box h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .feature-box p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h1 {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .stock-pill {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .product-card {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 760px) {
+      .product-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .product-media {
+      background: #090b0e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .product-tag {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .product-desc {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .price-row {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .price-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .price-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .price-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .price-table-wrap h2 {
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .td-price {
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span class="brand-badge">IP</span>
+        <span>GERASIMOV</span>
+      </div>
+      <nav class="tabs">
+        <button class="tab-btn active" onclick="openPage('home', this)">Главная</button>
+        <button class="tab-btn" onclick="openPage('stock', this)">В наличии и прайс</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- СТРАНИЦА 1: ПРЕВЬЮ -->
+    <section id="page-home" class="page active">
+      <div class="hero-banner">
+        <img src="IMG_3691.jpeg" alt="IP GERASIMOV — Шины Michelin R21" />
+        <div class="hero-bar">
+          <div>
+            <div class="hero-title">Продажа автомобильных шин</div>
+            <div class="hero-sub">ИП ГЕРАСИМОВ · Оригинальная резина в наличии · +7 777 417-05-08</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="openPage('stock', document.querySelectorAll('.tab-btn')[1])">
+              В наличии и прайс →
+            </button>
+            <a class="btn-wa" href="https://wa.me/77774170508" target="_blank">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <h3>Комплекты в наличии</h3>
+          <p>Проверенная геометрия, высокий ресурс, осмотр резины перед покупкой.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Фиксированный прайс</h3>
+          <p>Честная цена за комплект без скрытых доплат.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Связь напрямую</h3>
+          <p>Звоните или пишите в WhatsApp: <a href="tel:+77774170508" style="color:#fff;">8 777 417 05 08</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- СТРАНИЦА 2: В НАЛИЧИИ И ПРАЙС -->
+    <section id="page-stock" class="page">
+      <div class="section-head">
+        <h1>Шины в наличии</h1>
+        <span class="stock-pill">● В наличии · Готово к выдаче</span>
+      </div>
+
+      <article class="product-card">
+        <div class="product-media">
+          <img src="IMG_3692.jpeg" alt="Шины Michelin R21 — комплект 500 000 тг" />
+        </div>
+        <div class="product-body">
+          <div>
+            <div class="product-tag">Премиум сегмент · Комплект 4 шт.</div>
+            <h2 class="product-title">Michelin R21</h2>
+            <p class="product-desc">
+              Оригинальные шины Michelin с максимальным ресурсом, бесшумностью в пути и экономией топлива. Подходят для внедорожников, кроссоверов и премиальных легковых автомобилей.
+            </p>
+            <div class="specs">
+              <span class="spec-chip">Диаметр: R21</span>
+              <span class="spec-chip">Комплект: 4 шины</span>
+              <span class="spec-chip">Статус: В наличии</span>
+            </div>
+          </div>
+
+          <div class="price-row">
+            <div>
+              <div class="price-label">Цена за комплект</div>
+              <div class="price-value">500 000 ₸</div>
+            </div>
+            <div class="btn-row">
+              <a class="btn-primary" href="tel:+77774170508">Позвонить</a>
+              <a class="btn-wa" href="https://wa.me/77774170508?text=Здравствуйте!%20Интересует%20комплект%20Michelin%20R21%20за%20500%20000%20тг" target="_blank">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="price-table-wrap">
+        <h2>Прайс-лист</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Позиция</th>
+              <th>Размер</th>
+              <th>Комплектация</th>
+              <th>Статус</th>
+              <th>Цена</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Michelin</strong></td>
+              <td>R21</td>
+              <td>Комплект (4 шт.)</td>
+              <td>В наличии</td>
+              <td class="td-price">500 000 ₸</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    ИП ГЕРАСИМОВ · Тел. / WhatsApp: <a href="tel:+77774170508">+7 777 417-05-08</a>
+  </footer>
+
+  <script>
+    function openPage(pageId, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
